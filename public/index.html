@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elokuvakokoelma</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <nav class="sivupalkki">
+    <h2>Elokuvakokoelma</h2>
+    <button class="valikkoNappi aktiivinen" data-nakyma="nayta">Näytä elokuvat</button>
+    <button class="valikkoNappi" data-nakyma="lisaa">Lisää elokuva</button>
+    <button class="valikkoNappi" data-nakyma="paivita">Päivitä elokuva</button>
+    <button class="valikkoNappi" data-nakyma="poista">Poista elokuva</button>
+  </nav>
+
+  <main class="sisalto">
+    <p id="viesti"></p>
+
+    <!-- R: Näytä -->
+    <section id="nayta" class="nakyma">
+      <h1>Kaikki elokuvat</h1>
+      <ul id="listaNayta"></ul>
+    </section>
+
+    <!-- C: Lisää -->
+    <section id="lisaa" class="nakyma piilossa">
+      <h1>Lisää elokuva</h1>
+      <form id="lisaaLomake">
+        <input type="text" id="lisaaNimi" placeholder="Elokuvan nimi" required>
+        <input type="text" id="lisaaOhjaaja" placeholder="Ohjaaja">
+        <input type="number" id="lisaaArvosana" placeholder="Arvosana 1-5" min="1" max="5">
+        <button type="submit">Lisää elokuva</button>
+      </form>
+    </section>
+
+    <!-- U: Päivitä -->
+    <section id="paivita" class="nakyma piilossa">
+      <h1>Päivitä elokuva</h1>
+      <p>Valitse ensin elokuva listasta.</p>
+      <ul id="listaPaivita"></ul>
+      <form id="paivitaLomake" class="piilossa">
+        <input type="text" id="paivitaNimi" placeholder="Elokuvan nimi" required>
+        <input type="text" id="paivitaOhjaaja" placeholder="Ohjaaja">
+        <input type="number" id="paivitaArvosana" placeholder="Arvosana 1-5" min="1" max="5">
+        <button type="submit">Tallenna muutokset</button>
+      </form>
+    </section>
+
+    <!-- D: Poista -->
+    <section id="poista" class="nakyma piilossa">
+      <h1>Poista elokuva</h1>
+      <ul id="listaPoista"></ul>
+    </section>
+  </main>
+
+  <script src="front.js"></script>
+</body>
+</html>

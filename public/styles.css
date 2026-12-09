@@ -1,0 +1,111 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sivupalkki vasemmalla */
+.sivupalkki {
+  width: 220px;
+  background: #2c3e50;
+  color: white;
+  padding: 20px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sivupalkki h2 {
+  margin-top: 0;
+  font-size: 20px;
+}
+
+.valikkoNappi {
+  padding: 10px;
+  border: none;
+  background: transparent;
+  color: white;
+  text-align: left;
+  font-size: 15px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.valikkoNappi:hover {
+  background: #34495e;
+}
+
+.valikkoNappi.aktiivinen {
+  background: #1abc9c;
+}
+
+/* Sisältöalue oikealla */
+.sisalto {
+  flex: 1;
+  padding: 30px;
+  max-width: 800px;
+}
+
+#viesti {
+  color: #1a7f37;
+  font-weight: bold;
+  min-height: 24px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 350px;
+  margin-top: 15px;
+}
+
+input {
+  padding: 8px;
+  font-size: 15px;
+}
+
+form button {
+  padding: 10px;
+  cursor: pointer;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  padding: 10px;
+  border-bottom: 1px solid #ccc;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+li button {
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+.piilossa {
+  display: none;
+}
+
+/* Pienellä näytöllä sivupalkki menee ylös */
+@media (max-width: 700px) {
+  body {
+    flex-direction: column;
+  }
+  .sivupalkki {
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
