@@ -32,7 +32,7 @@ db.once('open', function(){
 //Ota elokuvaschema käyttöön
 const Elokuva = require('./elokuvaSchema.js')
 
-//C (Create): lisää uusi elokuva
+//(Create): lisää uusi elokuva
 app.post('/elokuvat', async function(req, res){
     try {
         const uusi = new Elokuva(req.body);
@@ -44,7 +44,7 @@ app.post('/elokuvat', async function(req, res){
     }
 });
 
-//R (Read): hae kaikki elokuvat
+//(Read): hae kaikki elokuvat
 app.get('/elokuvat', async function(req, res){
     try {
         const elokuvat = await Elokuva.find();
@@ -55,7 +55,7 @@ app.get('/elokuvat', async function(req, res){
     }
 });
 
-//U (Update): päivitä elokuva id:n perusteella
+//(Update): päivitä elokuva id:n perusteella
 app.put('/elokuvat/:id', async function(req, res){
     try {
         const paivitetty = await Elokuva.findByIdAndUpdate(req.params.id, req.body, {new: true});
@@ -66,7 +66,7 @@ app.put('/elokuvat/:id', async function(req, res){
     }
 });
 
-//D (Delete): poista elokuva id:n perusteella
+//(Delete): poista elokuva id:n perusteella
 app.delete('/elokuvat/:id', async function(req, res){
     try {
         await Elokuva.findByIdAndDelete(req.params.id);

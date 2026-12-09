@@ -43,7 +43,7 @@ function elokuvanTeksti(elokuva) {
     ' – arvosana: ' + (elokuva.arvosana || '-');
 }
 
-// R (Read): hae elokuvat palvelimelta ja näytä ne kolmessa listassa
+//(Read): hae elokuvat palvelimelta ja näytä ne kolmessa listassa
 async function haeElokuvat() {
   const vastaus = await fetch('/elokuvat');
   if (!vastaus.ok) {
@@ -86,7 +86,7 @@ async function haeElokuvat() {
   });
 }
 
-// C (Create): lisää uusi elokuva
+//(Create): lisää uusi elokuva
 lisaaLomake.addEventListener('submit', async function (e) {
   e.preventDefault();
 
@@ -113,7 +113,7 @@ lisaaLomake.addEventListener('submit', async function (e) {
   }
 });
 
-// U (Update): täytä päivityslomake valitun elokuvan tiedoilla
+// (Update): täytä päivityslomake valitun elokuvan tiedoilla
 function valitseMuokattavaksi(elokuva) {
   document.getElementById('paivitaNimi').value = elokuva.nimi;
   document.getElementById('paivitaOhjaaja').value = elokuva.ohjaaja || '';
@@ -122,7 +122,7 @@ function valitseMuokattavaksi(elokuva) {
   paivitaLomake.classList.remove('piilossa');
   paivitaLomake.scrollIntoView({ behavior: 'smooth' });
 }
-// U (Update): tallenna muutokset
+//(Update): tallenna muutokset
 paivitaLomake.addEventListener('submit', async function (e) {
   e.preventDefault();
 
@@ -150,7 +150,7 @@ paivitaLomake.addEventListener('submit', async function (e) {
   }
 });
 
-// D (Delete): poista elokuva
+//(Delete): poista elokuva
 async function poistaElokuva(elokuva) {
   if (!confirm('Poistetaanko elokuva "' + elokuva.nimi + '"?')) {
     return;
